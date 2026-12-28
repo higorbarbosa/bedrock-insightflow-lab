@@ -1,0 +1,871 @@
+[
+  {
+    "job": "b219e4fd12a2",
+    "stage": "Decision",
+    "status": "manual",
+    "attempt": 0,
+    "mode": "fallback",
+    "reason": "Dependency unavailable",
+    "bytes": 340,
+    "usage": [
+      {
+        "tokensIn": 87,
+        "tokensOut": 31,
+        "job": "b219e4fd12a2",
+        "ms": 342,
+        "stage": "Financial"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 16,
+        "job": "b219e4fd12a2",
+        "ms": 315,
+        "stage": "Technical"
+      }
+    ],
+    "trail": [
+      [
+        24,
+        "Split in S3"
+      ],
+      [
+        474,
+        "Read parts"
+      ],
+      [
+        474,
+        "Extract"
+      ],
+      [
+        757,
+        "Plan"
+      ],
+      [
+        757,
+        "Specialists"
+      ],
+      [
+        757,
+        "Technical review"
+      ],
+      [
+        757,
+        "Financial review"
+      ],
+      [
+        757,
+        "Risk review"
+      ],
+      [
+        1025,
+        "LambdaFunctionFailed"
+      ],
+      [
+        3335,
+        "LambdaFunctionFailed"
+      ],
+      [
+        7634,
+        "LambdaFunctionFailed"
+      ],
+      [
+        7648,
+        "ParallelStateFailed"
+      ],
+      [
+        7648,
+        "Manual review"
+      ]
+    ],
+    "drafts": [],
+    "ms": 7942,
+    "calls": 2,
+    "input": 174,
+    "output": 47
+  },
+  {
+    "job": "f4e0007cb1f3",
+    "stage": "Decision",
+    "status": "accepted",
+    "attempt": 0,
+    "mode": "large",
+    "reason": "PASS  \nAll three topics are covered accurately without any invented facts.",
+    "bytes": 276821,
+    "usage": [
+      {
+        "tokensIn": 173,
+        "tokensOut": 69,
+        "job": "f4e0007cb1f3",
+        "ms": 362,
+        "stage": "Draft 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 31,
+        "job": "f4e0007cb1f3",
+        "ms": 318,
+        "stage": "Financial"
+      },
+      {
+        "tokensIn": 173,
+        "tokensOut": 14,
+        "job": "f4e0007cb1f3",
+        "ms": 537,
+        "stage": "Review 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 20,
+        "job": "f4e0007cb1f3",
+        "ms": 357,
+        "stage": "Risk"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 16,
+        "job": "f4e0007cb1f3",
+        "ms": 299,
+        "stage": "Technical"
+      }
+    ],
+    "trail": [
+      [
+        22,
+        "Split in S3"
+      ],
+      [
+        929,
+        "Read parts"
+      ],
+      [
+        929,
+        "Extract"
+      ],
+      [
+        929,
+        "Extract"
+      ],
+      [
+        929,
+        "Extract"
+      ],
+      [
+        1447,
+        "Plan"
+      ],
+      [
+        1447,
+        "Specialists"
+      ],
+      [
+        1447,
+        "Technical review"
+      ],
+      [
+        1447,
+        "Financial review"
+      ],
+      [
+        1447,
+        "Risk review"
+      ],
+      [
+        2086,
+        "Compose"
+      ],
+      [
+        2872,
+        "Evaluate"
+      ],
+      [
+        3872,
+        "Check"
+      ],
+      [
+        3872,
+        "Accept"
+      ]
+    ],
+    "drafts": [
+      "Technical: Daily encrypted backups. Retention is 35 days. Restore tests run quarterly.\nFinancial: USD 2400 per month for 12 months. Additional storage costs USD 0.08 per GB.\nRisk: Recovery time is a target of 8 hours, not a guarantee. No service credits are offered."
+    ],
+    "ms": 4142,
+    "calls": 5,
+    "input": 607,
+    "output": 150
+  },
+  {
+    "job": "9ab2164ac838",
+    "stage": "Decision",
+    "status": "accepted",
+    "attempt": 0,
+    "mode": "parallel",
+    "reason": "PASS  \nAll three topics are covered accurately without any invented facts.",
+    "bytes": 340,
+    "usage": [
+      {
+        "tokensIn": 173,
+        "tokensOut": 69,
+        "job": "9ab2164ac838",
+        "ms": 400,
+        "stage": "Draft 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 31,
+        "job": "9ab2164ac838",
+        "ms": 380,
+        "stage": "Financial"
+      },
+      {
+        "tokensIn": 173,
+        "tokensOut": 14,
+        "job": "9ab2164ac838",
+        "ms": 341,
+        "stage": "Review 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 20,
+        "job": "9ab2164ac838",
+        "ms": 1439,
+        "stage": "Risk"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 16,
+        "job": "9ab2164ac838",
+        "ms": 1278,
+        "stage": "Technical"
+      }
+    ],
+    "trail": [
+      [
+        19,
+        "Split in S3"
+      ],
+      [
+        455,
+        "Read parts"
+      ],
+      [
+        455,
+        "Extract"
+      ],
+      [
+        691,
+        "Plan"
+      ],
+      [
+        691,
+        "Specialists"
+      ],
+      [
+        691,
+        "Technical review"
+      ],
+      [
+        691,
+        "Financial review"
+      ],
+      [
+        691,
+        "Risk review"
+      ],
+      [
+        3138,
+        "Compose"
+      ],
+      [
+        4258,
+        "Evaluate"
+      ],
+      [
+        5058,
+        "Check"
+      ],
+      [
+        5058,
+        "Accept"
+      ]
+    ],
+    "drafts": [
+      "Technical: Daily encrypted backups. Retention is 35 days. Restore tests run quarterly.\nFinancial: USD 2400 per month for 12 months. Additional storage costs USD 0.08 per GB.\nRisk: Recovery time is a target of 8 hours, not a guarantee. No service credits are offered."
+    ],
+    "ms": 5327,
+    "calls": 5,
+    "input": 607,
+    "output": 150
+  },
+  {
+    "job": "b814e3a4c90e",
+    "stage": "Decision",
+    "status": "manual",
+    "attempt": 2,
+    "mode": "reject",
+    "reason": "Missing retention, price, recovery. FAIL  \nThe report incorrectly states \"Daily backups only\" without mentioning the encryption and retention period.",
+    "bytes": 340,
+    "usage": [
+      {
+        "tokensIn": 173,
+        "tokensOut": 69,
+        "job": "b814e3a4c90e",
+        "ms": 364,
+        "stage": "Draft 0"
+      },
+      {
+        "tokensIn": 136,
+        "tokensOut": 69,
+        "job": "b814e3a4c90e",
+        "ms": 339,
+        "stage": "Draft 1"
+      },
+      {
+        "tokensIn": 136,
+        "tokensOut": 69,
+        "job": "b814e3a4c90e",
+        "ms": 323,
+        "stage": "Draft 2"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 31,
+        "job": "b814e3a4c90e",
+        "ms": 316,
+        "stage": "Financial"
+      },
+      {
+        "tokensIn": 111,
+        "tokensOut": 21,
+        "job": "b814e3a4c90e",
+        "ms": 348,
+        "stage": "Review 0"
+      },
+      {
+        "tokensIn": 111,
+        "tokensOut": 21,
+        "job": "b814e3a4c90e",
+        "ms": 361,
+        "stage": "Review 1"
+      },
+      {
+        "tokensIn": 111,
+        "tokensOut": 21,
+        "job": "b814e3a4c90e",
+        "ms": 393,
+        "stage": "Review 2"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 20,
+        "job": "b814e3a4c90e",
+        "ms": 339,
+        "stage": "Risk"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 16,
+        "job": "b814e3a4c90e",
+        "ms": 298,
+        "stage": "Technical"
+      }
+    ],
+    "trail": [
+      [
+        22,
+        "Split in S3"
+      ],
+      [
+        450,
+        "Read parts"
+      ],
+      [
+        450,
+        "Extract"
+      ],
+      [
+        730,
+        "Plan"
+      ],
+      [
+        730,
+        "Specialists"
+      ],
+      [
+        730,
+        "Technical review"
+      ],
+      [
+        730,
+        "Financial review"
+      ],
+      [
+        730,
+        "Risk review"
+      ],
+      [
+        1600,
+        "Compose"
+      ],
+      [
+        2426,
+        "Evaluate"
+      ],
+      [
+        3182,
+        "Check"
+      ],
+      [
+        3182,
+        "Revise"
+      ],
+      [
+        3182,
+        "Compose"
+      ],
+      [
+        4002,
+        "Evaluate"
+      ],
+      [
+        4783,
+        "Check"
+      ],
+      [
+        4783,
+        "Revise"
+      ],
+      [
+        4783,
+        "Compose"
+      ],
+      [
+        5544,
+        "Evaluate"
+      ],
+      [
+        6319,
+        "Check"
+      ],
+      [
+        6319,
+        "Manual review"
+      ]
+    ],
+    "drafts": [
+      "Technical: Daily backups only.",
+      "Technical: Daily backups only.",
+      "Technical: Daily backups only."
+    ],
+    "ms": 6610,
+    "calls": 9,
+    "input": 1039,
+    "output": 337
+  },
+  {
+    "job": "5644d042c6d2",
+    "stage": "Decision",
+    "status": "accepted",
+    "attempt": 1,
+    "mode": "repair",
+    "reason": "PASS\nAll three topics are covered accurately without any invented facts.",
+    "bytes": 340,
+    "usage": [
+      {
+        "tokensIn": 177,
+        "tokensOut": 69,
+        "job": "5644d042c6d2",
+        "ms": 362,
+        "stage": "Draft 0"
+      },
+      {
+        "tokensIn": 136,
+        "tokensOut": 69,
+        "job": "5644d042c6d2",
+        "ms": 369,
+        "stage": "Draft 1"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 31,
+        "job": "5644d042c6d2",
+        "ms": 331,
+        "stage": "Financial"
+      },
+      {
+        "tokensIn": 111,
+        "tokensOut": 21,
+        "job": "5644d042c6d2",
+        "ms": 368,
+        "stage": "Review 0"
+      },
+      {
+        "tokensIn": 173,
+        "tokensOut": 14,
+        "job": "5644d042c6d2",
+        "ms": 301,
+        "stage": "Review 1"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 24,
+        "job": "5644d042c6d2",
+        "ms": 327,
+        "stage": "Risk"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 16,
+        "job": "5644d042c6d2",
+        "ms": 287,
+        "stage": "Technical"
+      }
+    ],
+    "trail": [
+      [
+        23,
+        "Split in S3"
+      ],
+      [
+        480,
+        "Read parts"
+      ],
+      [
+        480,
+        "Extract"
+      ],
+      [
+        760,
+        "Plan"
+      ],
+      [
+        760,
+        "Specialists"
+      ],
+      [
+        760,
+        "Technical review"
+      ],
+      [
+        760,
+        "Financial review"
+      ],
+      [
+        760,
+        "Risk review"
+      ],
+      [
+        1368,
+        "Compose"
+      ],
+      [
+        2151,
+        "Evaluate"
+      ],
+      [
+        2917,
+        "Check"
+      ],
+      [
+        2917,
+        "Revise"
+      ],
+      [
+        2917,
+        "Compose"
+      ],
+      [
+        3749,
+        "Evaluate"
+      ],
+      [
+        4474,
+        "Check"
+      ],
+      [
+        4474,
+        "Accept"
+      ]
+    ],
+    "drafts": [
+      "Technical: Daily backups only.",
+      "Technical: Daily encrypted backups. Retention is 35 days. Restore tests run quarterly.\n\nFinancial: USD 2400 per month for 12 months. Additional storage costs USD 0.08 per GB.\n\nRisk: Recovery time is a target of 8 hours, not a guarantee. No service credits are offered."
+    ],
+    "ms": 4793,
+    "calls": 7,
+    "input": 858,
+    "output": 244
+  },
+  {
+    "job": "25014dd27cbb",
+    "stage": "Decision",
+    "status": "accepted",
+    "attempt": 0,
+    "mode": "retry",
+    "reason": "PASS  \nAll three topics are covered accurately without any invented facts.",
+    "bytes": 340,
+    "usage": [
+      {
+        "tokensIn": 173,
+        "tokensOut": 69,
+        "job": "25014dd27cbb",
+        "ms": 367,
+        "stage": "Draft 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 31,
+        "job": "25014dd27cbb",
+        "ms": 306,
+        "stage": "Financial"
+      },
+      {
+        "tokensIn": 173,
+        "tokensOut": 14,
+        "job": "25014dd27cbb",
+        "ms": 346,
+        "stage": "Review 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 20,
+        "job": "25014dd27cbb",
+        "ms": 350,
+        "stage": "Risk"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 16,
+        "job": "25014dd27cbb",
+        "ms": 328,
+        "stage": "Technical"
+      }
+    ],
+    "trail": [
+      [
+        47,
+        "Split in S3"
+      ],
+      [
+        501,
+        "Read parts"
+      ],
+      [
+        501,
+        "Extract"
+      ],
+      [
+        765,
+        "Plan"
+      ],
+      [
+        765,
+        "Specialists"
+      ],
+      [
+        765,
+        "Technical review"
+      ],
+      [
+        765,
+        "Financial review"
+      ],
+      [
+        765,
+        "Risk review"
+      ],
+      [
+        1184,
+        "LambdaFunctionFailed"
+      ],
+      [
+        4002,
+        "Compose"
+      ],
+      [
+        4905,
+        "Evaluate"
+      ],
+      [
+        5663,
+        "Check"
+      ],
+      [
+        5663,
+        "Accept"
+      ]
+    ],
+    "drafts": [
+      "Technical: Daily encrypted backups. Retention is 35 days. Restore tests run quarterly.\nFinancial: USD 2400 per month for 12 months. Additional storage costs USD 0.08 per GB.\nRisk: Recovery time is a target of 8 hours, not a guarantee. No service credits are offered."
+    ],
+    "ms": 5940,
+    "calls": 5,
+    "input": 607,
+    "output": 150
+  },
+  {
+    "job": "20220638e578",
+    "stage": "Decision",
+    "status": "accepted",
+    "attempt": 0,
+    "mode": "serial",
+    "reason": "PASS  \nAll three topics are covered accurately without any invented facts.",
+    "bytes": 340,
+    "usage": [
+      {
+        "tokensIn": 179,
+        "tokensOut": 69,
+        "job": "20220638e578",
+        "ms": 353,
+        "stage": "Draft 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 31,
+        "job": "20220638e578",
+        "ms": 310,
+        "stage": "Financial"
+      },
+      {
+        "tokensIn": 173,
+        "tokensOut": 14,
+        "job": "20220638e578",
+        "ms": 369,
+        "stage": "Review 0"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 26,
+        "job": "20220638e578",
+        "ms": 343,
+        "stage": "Risk"
+      },
+      {
+        "tokensIn": 87,
+        "tokensOut": 16,
+        "job": "20220638e578",
+        "ms": 307,
+        "stage": "Technical"
+      }
+    ],
+    "trail": [
+      [
+        18,
+        "Split in S3"
+      ],
+      [
+        473,
+        "Read parts"
+      ],
+      [
+        473,
+        "Extract"
+      ],
+      [
+        750,
+        "Plan"
+      ],
+      [
+        750,
+        "Technical"
+      ],
+      [
+        1551,
+        "Financial"
+      ],
+      [
+        2195,
+        "Risk"
+      ],
+      [
+        2790,
+        "Compose"
+      ],
+      [
+        3591,
+        "Evaluate"
+      ],
+      [
+        4353,
+        "Check"
+      ],
+      [
+        4353,
+        "Accept"
+      ]
+    ],
+    "drafts": [
+      "Technical: Daily encrypted backups. Retention is 35 days. Restore tests run quarterly.\nFinancial: USD 2400 per month for 12 months. Additional storage costs USD 0.08 per GB.\nRisk: Recovery time is a target of 8 hours, not a guarantee. No service credits are offered."
+    ],
+    "ms": 4622,
+    "calls": 5,
+    "input": 613,
+    "output": 156
+  },
+  {
+    "job": "a22cffb23569",
+    "stage": "Decision",
+    "status": "accepted",
+    "attempt": 0,
+    "mode": "single",
+    "reason": "PASS  \nAll three topics are covered accurately without any invented facts.",
+    "bytes": 340,
+    "usage": [
+      {
+        "tokensIn": 109,
+        "tokensOut": 69,
+        "job": "a22cffb23569",
+        "ms": 396,
+        "stage": "Draft 0"
+      },
+      {
+        "tokensIn": 173,
+        "tokensOut": 14,
+        "job": "a22cffb23569",
+        "ms": 336,
+        "stage": "Review 0"
+      }
+    ],
+    "trail": [
+      [
+        31,
+        "Split in S3"
+      ],
+      [
+        2139,
+        "Read parts"
+      ],
+      [
+        2139,
+        "Extract"
+      ],
+      [
+        2416,
+        "Plan"
+      ],
+      [
+        2416,
+        "Compose"
+      ],
+      [
+        3499,
+        "Evaluate"
+      ],
+      [
+        4258,
+        "Check"
+      ],
+      [
+        4258,
+        "Accept"
+      ]
+    ],
+    "drafts": [
+      "Technical: Daily encrypted backups. Retention is 35 days. Restore tests run quarterly.\nFinancial: USD 2400 per month for 12 months. Additional storage costs USD 0.08 per GB.\nRisk: Recovery time is a target of 8 hours, not a guarantee. No service credits are offered."
+    ],
+    "ms": 4574,
+    "calls": 2,
+    "input": 282,
+    "output": 83
+  }
+]
