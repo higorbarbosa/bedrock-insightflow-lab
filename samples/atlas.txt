@@ -1,0 +1,4 @@
+Atlas Supply  /  Proposal 042  /  Managed backup for Northwind Retail
+Technical | Daily encrypted backups. Retention is 35 days. Restore tests run quarterly.
+Financial | USD 2400 per month for 12 months. Additional storage costs USD 0.08 per GB.
+Risk | Recovery time is a target of 8 hours, not a guarantee. No service credits are offered.
