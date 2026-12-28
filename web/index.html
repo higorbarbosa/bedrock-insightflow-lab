@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InsightFlow AI · Proposal review</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f9;color:#182942;font:16px/1.55 system-ui;margin:0}header{background:#142843;color:white}header div,main{max-width:1410px;margin:auto;padding:20px 38px}header div,.line,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header b{font-size:23px}header i{color:#81e8ca}small,.label{font:600 13px ui-monospace,monospace;letter-spacing:.06em;color:#506788}header small{color:#99ddce;margin-left:auto}h1{font-size:36px;letter-spacing:-1px;margin:16px 0}h2{font-size:20px;margin:0 0 10px}article,aside,section{padding:22px 26px;background:white;border:1px solid #dce3ec;border-radius:16px;margin:15px 0}button,select{font:600 15px system-ui;color:#1a3552;padding:11px 16px;border:1px solid #cad5e1;border-radius:9px;background:white;cursor:pointer}button.active,#run{background:#113f51;color:white}button:hover{border-color:#008366}nav{gap:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.metrics b{font-size:26px;display:block}strong{color:#007564}.warn{color:#a34312}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #e4e8ee;font-variant-numeric:tabular-nums}th{font-size:13px;color:#526681}pre{font:15px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}em{font-style:normal;background:#e2f6f1;color:#105b52;padding:5px 11px;border-radius:8px}.steps{display:flex;flex-wrap:wrap;gap:6px}.steps span{background:#eef3fa;padding:7px 11px;border-radius:7px;font-size:14px}.steps span:last-child{background:#d9f6eb}a{color:#006358;margin-left:auto}progress{accent-color:#088f80} @media(max-width:820px){.grid,.metrics{grid-template-columns:1fr}main{padding:15px}article{overflow:auto}}
+</style>
+<header><div><b><i>◈</i> InsightFlow AI</b> / Proposal review <small id="badge"></small></div></header>
+<main><div class="line"><h1>Supplier assessment</h1><a id="download" download="report.txt">Download report ↓</a></div>
+<form id="live" hidden><input id="proposal" type="file" accept=".txt" required> <select id="mode"></select> <button id="run">Run analysis</button></form>
+<nav id="tabs"></nav><div id="view"></div></main>
+<script>
+const rows=/*DATA*/[],key='LIVE_KEY',modes=['single','serial','parallel','repair','reject','retry','fallback','large'],el=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+el('badge').textContent=key?'LIVE · US-EAST-1':'SAVED RUNS · US-EAST-1'
+const table=(heads,lines)=>'<table><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+lines.map(a=>'<tr>'+a.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>'
+function show(i){
+ const x=rows[i],compare=i<0
+ el('tabs').innerHTML=['Compare',...rows.map(r=>r.mode)].map((s,j)=>'<button class="'+(j-1===i?'active':'')+'">'+esc(s)+'</button>').join('')
+ ;[...el('tabs').children].forEach((b,j)=>b.onclick=()=>show(j-1))
+ el('download').hidden=compare||!x?.drafts?.length
+ if(compare){
+ el('view').innerHTML='<article><h2>Workflow comparison</h2>'+table(['Mode','Decision','Duration (ms)','Calls','Input tokens','Output tokens','Source bytes'],rows.map(r=>[r.mode,r.status,r.ms,r.calls,r.input,r.output,r.bytes]))+'<p>One observation per saved run. Duration includes orchestration and review. Token totals cover recorded responses.</p></article>';return}
+ const steps='<section><h2>Execution history</h2><div class="steps">'+x.trail.map(([ms,n])=>'<span>'+esc(n)+' · '+ms+' ms</span>').join('')+'</div></section>'
+ if(!x.drafts){el('view').innerHTML=steps;return}
+ const report=x.drafts.at(-1)||'No draft produced. Route this job to a reviewer.'
+ el('download').href='data:text/plain;charset=utf-8,'+encodeURIComponent(x.status+' / '+x.job+'\n'+report)
+ el('view').innerHTML='<div class="metrics">'+[['Decision',x.status],['Duration',x.ms+' ms'],['Model calls',x.calls],['Revisions',x.attempt+' / 2']].map(([k,v])=>'<article><small>'+k+'</small><b>'+esc(v)+'</b></article>').join('')+'</div><div class="grid"><article><small>JOB / '+esc(x.job)+'</small><h2>Latest draft</h2><pre>'+esc(report)+'</pre><strong class="'+(x.status==='manual'?'warn':'')+'">'+esc(x.reason)+'</strong>'+x.drafts.slice(0,-1).map((d,j)=>'<details><summary>Earlier draft '+(j+1)+'</summary><pre>'+esc(d)+'</pre></details>').join('')+'</article><article><h2>Inference by stage</h2>'+table(['Stage','ms','In','Out'],x.usage.map(r=>[r.stage,r.ms,r.tokensIn,r.tokensOut]))+'</article></div>'+steps
+}
+el('live').hidden=!key
+el('mode').innerHTML=modes.map(m=>'<option>'+m+'</option>').join('')
+el('live').onsubmit=async e=>{e.preventDefault();el('run').disabled=true
+try{const headers={'X-Lab':key},req=await fetch('/',{method:'POST',headers,body:JSON.stringify({mode:el('mode').value,text:await el('proposal').files[0].text()})})
+if(!req.ok)throw Error('Check file size and credentials')
+const {job}=await req.json()
+let r
+do{await new Promise(f=>setTimeout(f,2000));r=await (await fetch('/'+job,{headers})).json();if(r.status==='RUNNING')el('view').textContent=job+' · '+r.trail.map(t=>t[1]).join(' → ')}while(r.status==='RUNNING')
+rows.push(r);show(rows.length-1)}catch(err){el('view').textContent=err.message}finally{el('run').disabled=false}}
+show(-1)
+</script></html>
