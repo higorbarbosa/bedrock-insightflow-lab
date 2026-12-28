@@ -102,10 +102,10 @@ def worker(event, context):
     if op == 'judge':
         draft = read(x['draft'])
         review = ask(job, 'Review '+str(n), 'Check this report against the source. '
-                     'Require all three topics and no invented facts. Start with PASS or FAIL, '
+                     'Require all three topics and no invented facts. Write PASS or FAIL alone on the first line, '
                      'then give one short reason.\nSOURCE:\n'+facts+'\nREPORT:\n'+draft, 150)
         missing = checks(draft)
-        ok = not missing and review.upper().startswith('PASS')
+        ok = not missing and passed(review)
         return dict(ok=ok, reason=('Missing '+', '.join(missing)+'. ' if missing else '')+review)
     if op in ('accepted','manual'):
         item = dict(job=job, stage='Decision', status=op, attempt=n, mode=mode,
@@ -121,3 +121,10 @@ def checks(draft):
     return [k for k, pattern in [('retention',r'\b35[ -]+days?\b'),
                                 ('price',r'\b2400\b'),('recovery',r'\b8[ -]+hours?\b')]
             if not re.search(pattern,text)]
+
+def passed(review):
+    # Accept an isolated decision with optional Markdown emphasis. Fail closed.
+    lines = review.strip().splitlines()
+    if not lines or re.search(r"\bFAIL\b",review,re.I):
+        return False
+    return lines[0].strip().upper() in ('PASS','**PASS**','PASS.', '**PASS**.')
