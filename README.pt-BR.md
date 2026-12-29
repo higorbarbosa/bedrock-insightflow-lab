@@ -57,12 +57,27 @@ flowchart LR
 
 ### 1. Confira a proposta e execute os testes
 
+#### Conhecendo a estrutura do projeto
+
+📂 **bedrock-insightflow-lab/**<br>
+├─ 📄 [`samples/atlas.txt`](samples/atlas.txt) — proposta de exemplo<br>
+├─ 📄 [`code/flow.py`](code/flow.py) — define o fluxo<br>
+└─ 📄 [`code/worker.py`](code/worker.py) — executa a análise
+
+☁️ **O que será criado** · `lab.py deploy` — O API Gateway recebe propostas. O Step Functions coordena as funções Lambda, o S3 guarda documentos e o DynamoDB registra o andamento.
+
 ```bash
 git --version
 python3 -V
 aws --version
 git clone https://github.com/higorbarbosa/bedrock-insightflow-lab.git insightflow
 cd insightflow
+ls -1
+```
+
+Confira se a listagem inclui `samples`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 cat samples/atlas.txt
 python3 -m unittest discover tests
 ```
