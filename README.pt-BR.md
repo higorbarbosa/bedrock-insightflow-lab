@@ -4,15 +4,17 @@
 
 Quando uma aplicação usa um modelo para analisar um documento, a primeira resposta útil costuma chegar rápido. A parte mais interessante vem depois. Se faltar o preço, vale pedir uma nova versão? E se um serviço estiver indisponível, até quando a aplicação deve insistir antes de chamar alguém da equipe?
 
-No **InsightFlow AI**, você vai analisar a mesma proposta com um único prompt de redação, com especialistas em sequência e com três análises em paralelo. Depois, vamos provocar uma omissão no relatório e uma falha em uma dependência. No fim, você conseguirá seguir o pedido desde a resposta HTTP até o estado que aceitou o relatório ou solicitou revisão humana.
-
 **Intermediário · 45–60 min · us-east-1 · Laboratório independente · AIP-C01 Skill 2.5.5**
 
-## Caso de uso
+## Conhecendo o InsightFlow AI
 
-A Northwind Retail está comparando fornecedores de backup. A Atlas Supply oferece retenção de 35 dias por US$ 2.400 mensais. A meta de recuperação em oito horas parece ótima. Mas, ao ler a [proposta](samples/atlas.txt), você percebe que o prazo não é garantido e que não há crédito por descumprimento. Trocar “meta” por “garantia” mudaria o que a equipe acredita estar contratando.
+O InsightFlow AI ajuda a equipe de compras da Northwind Retail a comparar propostas de fornecedores. A aplicação prepara uma análise técnica, financeira e de risco para um comprador revisar.
 
-Compras precisa de um parecer curto sobre os aspectos técnicos, financeiros e de risco. Mantivemos o relatório em inglês para facilitar a comparação com o documento original. Mesmo com o parecer aceito, a decisão de compra continua com a equipe. Nenhuma etapa assina contratos ou envia mensagens ao fornecedor.
+Na [proposta da Atlas Supply](samples/atlas.txt), 35 dias de retenção custam US$ 2.400 por mês. A recuperação em oito horas é uma meta. Se o relatório disser que é uma garantia, o comprador pode contar com uma condição que o fornecedor nunca ofereceu.
+
+Vamos comparar uma análise feita de uma só vez com análises em sequência e em paralelo. Depois, vamos provocar falhas e observar quando o fluxo pede revisão humana. O relatório fica em inglês para facilitar a comparação com a proposta original.
+
+O comprador toma a decisão final. Nenhuma etapa envia mensagens ao fornecedor ou assina contratos.
 
 ## Arquitetura de orquestração e fluxo da proposta
 
@@ -64,7 +66,9 @@ flowchart LR
 ├─ 📄 [`code/flow.py`](code/flow.py) — define o fluxo<br>
 └─ 📄 [`code/worker.py`](code/worker.py) — executa a análise
 
-☁️ **O que será criado** · `lab.py deploy` — O API Gateway recebe propostas. O Step Functions coordena as funções Lambda, o S3 guarda documentos e o DynamoDB registra o andamento.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py deploy`. O API Gateway recebe propostas. O Step Functions coordena as funções Lambda, o S3 guarda documentos e o DynamoDB registra o andamento.
 
 ```bash
 git --version

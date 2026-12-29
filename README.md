@@ -4,15 +4,15 @@
 
 When an application uses a model to review a document, the first useful answer often arrives quickly. The harder part is deciding what happens next. If the answer leaves out a price, should the application ask again? If a dependency is down, should it keep trying or hand the case to a person?
 
-In **InsightFlow AI**, you’ll run the same proposal through a single drafting prompt, a sequence of specialists and three parallel branches. Then you’ll deliberately break the report and one dependency. By the end, you’ll be able to follow a decision from an HTTP response to the exact state that accepted the report or requested human review.
-
 **Intermediate · 45–60 min · us-east-1 · Standalone lab · AIP-C01 Skill 2.5.5**
 
-## The use case
+## Meet InsightFlow AI
 
-Northwind Retail is comparing backup providers. Atlas Supply offers 35 days of retention for USD 2,400 per month. Its eight-hour recovery target sounds reassuring until you notice the qualification in the [proposal](samples/atlas.txt). There’s no guarantee and no service credit. Replacing “target” with “guarantee” would change what the buyer thinks they’re buying.
+InsightFlow AI helps Northwind Retail’s purchasing team compare vendor proposals. It prepares a technical, financial and risk assessment for a buyer to review.
 
-Procurement needs a short technical, financial and risk assessment. We’ll keep the report in English so you can compare it with the source line by line. An accepted draft still needs a buyer’s decision. No step signs a contract or contacts a vendor.
+The [Atlas Supply proposal](samples/atlas.txt) offers 35 days of retention for $2,400 a month. Recovery in eight hours is a target. If the report calls it a guarantee, the buyer might rely on a commitment the vendor never made.
+
+We’ll compare a single drafting prompt with sequential and parallel reviews. Then we’ll introduce failures and see when the workflow asks a person to step in. The buyer makes the final decision.The report stays in English so you can check it against the proposal. No step contacts the vendor or signs a contract.
 
 ## Architecture and request flow
 
@@ -64,7 +64,9 @@ flowchart LR
 ├─ 📄 [`code/flow.py`](code/flow.py) — defines the workflow<br>
 └─ 📄 [`code/worker.py`](code/worker.py) — executes review steps
 
-☁️ **What gets created** · `lab.py deploy` — API Gateway accepts proposals. Step Functions coordinates Lambda tasks, S3 holds documents and DynamoDB records progress.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py deploy`. API Gateway accepts proposals. Step Functions coordinates Lambda tasks, S3 holds documents and DynamoDB records progress.
 
 ```bash
 git --version
